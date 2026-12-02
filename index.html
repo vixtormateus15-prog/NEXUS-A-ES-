@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="MARBLE RACE AI — painel de acompanhamento e análise estatística.">
+  <title>MARBLE RACE AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MARBLE RACE AI início">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>MARBLE <b>RACE</b><small>INTELLIGENCE SYSTEM</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="mode-pill"><i></i> PAINEL DE ANÁLISE</span>
+      <button class="icon-button" id="refreshButton" aria-label="Atualizar painel" title="Atualizar">↻</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="welcome">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> CENTRAL DE INTELIGÊNCIA</div>
+        <h1>Leia o jogo.<br><span>Entenda os padrões.</span></h1>
+        <p>Acompanhe resultados capturados e visualize tendências estatísticas em um só lugar.</p>
+      </div>
+      <div class="connection-card">
+        <div class="connection-head"><span class="pulse-dot"></span><span id="connectionLabel">LEITOR DESCONECTADO</span></div>
+        <strong id="connectionTitle">Aguardando dispositivo</strong>
+        <small id="connectionDetail">Conecte o aplicativo leitor para receber rodadas.</small>
+        <div class="connection-foot"><span>DISPOSITIVO 01</span><b id="deviceName">Não conectado</b></div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">i</span>
+      <p><b>Modo inicial:</b> este painel ainda não está conectado ao jogo. Os indicadores começam sem dados reais. Análises estatísticas descrevem o histórico e não garantem o próximo resultado.</p>
+    </section>
+
+    <section class="section-heading">
+      <div><span class="eyebrow">VISÃO GERAL</span><h2>Monitoramento em tempo real</h2></div>
+      <span class="live-tag"><i></i> AGUARDANDO DADOS</span>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Rodadas recebidas</span><span class="stat-symbol">▤</span></div><strong id="roundCount">0</strong><small>Total de registros válidos</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Último resultado</span><span class="stat-symbol">◉</span></div><strong class="empty-value" id="lastResult">—</strong><small id="lastTime">Nenhuma rodada recebida</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Cor mais frequente</span><span class="stat-symbol">⌁</span></div><strong class="empty-value" id="topColor">—</strong><small id="topColorDetail">Aguardando histórico</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Estado da análise</span><span class="stat-symbol">⌗</span></div><strong class="status-text" id="analysisState">Inativa</strong><small>Ativa após receber dados suficientes</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><span class="eyebrow">COMPORTAMENTO</span><h3>Distribuição dos resultados</h3></div><span class="panel-caption">HISTÓRICO CAPTURADO</span></div>
+        <div class="chart-area" id="distributionChart">
+          <div class="empty-chart"><div class="empty-orbit">◌</div><b>Sem dados para analisar</b><span>Quando o leitor enviar rodadas, a distribuição aparecerá aqui.</span></div>
+        </div>
+        <div class="chart-legend" id="chartLegend"><span>Nenhum resultado registrado</span></div>
+      </article>
+
+      <article class="panel prediction-panel">
+        <div class="panel-heading"><div><span class="eyebrow">MOTOR ESTATÍSTICO</span><h3>Análise de tendências</h3></div><span class="ai-mark">AI</span></div>
+        <div class="prediction-empty">
+          <div class="brain-icon">✳</div>
+          <b>Aguardando amostra</b>
+          <p>O sistema precisa receber resultados reais para calcular frequências e tendências históricas.</p>
+        </div>
+        <div class="prediction-foot"><span>PREVISÕES NÃO GARANTIDAS</span><span>—</span></div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><span class="eyebrow">REGISTRO DE EVENTOS</span><h3>Últimas rodadas</h3></div><span class="history-count" id="historyCount">0 REGISTROS</span></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>RODADA</th><th>RESULTADO</th><th>HORÁRIO</th><th>ORIGEM</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="4" class="table-empty">Nenhuma rodada recebida. O histórico será preenchido pelo dispositivo leitor.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer><div class="footer-brand">MARBLE <b>RACE AI</b></div><span>Ferramenta experimental de análise estatística · v0.1</span><span>Sem garantia de previsão ou resultado.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
