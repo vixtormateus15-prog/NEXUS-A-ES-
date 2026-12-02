@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "marbleRaceAI": {
+      "events": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$eventId": {
+          ".validate": "newData.hasChildren(['color', 'capturedAt', 'deviceId']) && newData.child('color').isString() && newData.child('capturedAt').isString() && newData.child('deviceId').isString()"
+        }
+      }
+    }
+  }
+}
