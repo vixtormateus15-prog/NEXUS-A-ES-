@@ -1,28 +1,37 @@
 # Conexão Firebase — MARBLE RACE AI + NEXUS
 
-O MARBLE RACE AI usará o Realtime Database do projeto Firebase existente da NEXUS (`nexus-acoes`). Não crie outro projeto e não use o banco de dados do Evergreenninvest.
+O MARBLE RACE AI usa o Realtime Database do projeto Firebase existente da NEXUS (`nexus-acoes`). Não crie outro projeto e não use o banco de dados do Evergreenninvest.
 
-## Isolamento dos dados
+## Isolamento
 
-Todos os eventos do leitor ficam em:
+Os eventos ficam somente em `marbleRaceAI/events`. Perfis, carteiras, depósitos, saques, suporte e demais dados do NEXUS permanecem nos caminhos próprios.
 
-`marbleRaceAI/events`
+## Estado atual
 
-Os dados da NEXUS (perfis, carteiras, depósitos, saques, suporte e demais áreas) permanecem em seus próprios caminhos. As regras do projeto NEXUS foram ampliadas com permissões específicas para `marbleRaceAI/events`, sem substituir as regras existentes.
+- O app Web do MARBLE RACE AI foi registrado no projeto `nexus-acoes`.
+- A configuração pública do Firebase Web está em `firebase-config.js`.
+- O provedor de autenticação anônima foi habilitado. Os métodos E-mail/senha e Google permanecem ativos.
+- O arquivo completo de regras do NEXUS foi atualizado no repositório `vixtormateus15-prog/NEXUS-A-ES2`, acrescentando apenas o caminho `marbleRaceAI/events`. Essa alteração no GitHub ainda precisa ser publicada no Realtime Database para entrar em vigor.
 
-## Etapas necessárias no Firebase Console
+## Publicação das regras
 
-1. Abra o projeto Firebase `nexus-acoes`.
-2. Em **Authentication > Sign-in method**, habilite **Anonymous** se ainda não estiver habilitado. O painel e o leitor Android usam autenticação anônima.
-3. Em **Realtime Database > Rules**, confira se as regras incluem o bloco `marbleRaceAI` do arquivo `database.rules.json` deste repositório. Não substitua as regras atuais da NEXUS pelo arquivo deste repositório: ele contém apenas o bloco específico do MARBLE RACE AI.
-4. Em **Configurações do projeto > Seus apps**, registre um novo app Web para o MARBLE RACE AI (no mesmo projeto `nexus-acoes`) e copie a configuração Web para `firebase-config.js`. Não reutilize valores fictícios do modelo.
-5. Registre também um app Android no mesmo projeto, com o nome de pacote `com.marbleraceai.reader`. Baixe o arquivo `google-services.json` e coloque-o em `android-reader/app/google-services.json`.
+A fonte completa e preservada das regras é `database.rules.json` no repositório NEXUS `vixtormateus15-prog/NEXUS-A-ES2`.
 
-## Atenção à segurança
+**Não substitua todas as regras do Realtime Database pelo arquivo `database.rules.json` deste repositório.** Esse arquivo contém somente o fragmento `marbleRaceAI`, para referência. Para publicar, abra Firebase Console > Realtime Database > Regras e publique o conteúdo completo do arquivo do repositório NEXUS, que mantém as regras anteriores e inclui o novo caminho.
 
-A autenticação anônima permite que clientes do aplicativo obtenham uma identidade Firebase, mas não prova que o evento veio de uma tela legítima. As regras restringem o caminho e o formato dos eventos; ainda assim, alguém com acesso ao app/configuração pode tentar enviar eventos falsos para esse caminho. Isso não concede acesso aos caminhos privados da NEXUS.
+O fragmento do MARBLE RACE AI não concede permissões nos caminhos de dados do NEXUS. A leitura exige autenticação; gravações são permitidas apenas para criar novos eventos, com campos e valores validados.
 
-Não publique regras abertas com `.read: true` ou `.write: true`. Nunca coloque chaves privadas, service-account JSON ou credenciais administrativas no site ou no aplicativo.
+## Configuração do Android
+
+Ainda é necessário registrar um app Android no projeto `nexus-acoes`, usando o pacote `com.marbleraceai.reader`, baixar `google-services.json` e adicioná-lo em `android-reader/app/google-services.json`.
+
+## Segurança e limitações
+
+A autenticação anônima identifica uma sessão Firebase, mas não prova que o evento veio de uma tela legítima. Alguém com acesso à configuração pública e ao aplicativo pode tentar enviar eventos falsos. As regras restringem o caminho e o formato, mas não tornam a origem confiável.
+
+Nunca coloque service-account JSON, tokens privados ou credenciais administrativas no site ou no aplicativo.
+
+A leitura Android atual é experimental: ela amostra uma cor em uma coordenada da tela. Ainda não reconhece de forma validada o vencedor da rodada. É necessário compilar, instalar, calibrar e testar antes de confiar nos registros.
 
 ## Estrutura de evento
 
@@ -34,5 +43,3 @@ Não publique regras abertas com `.read: true` ou `.write: true`. Nunca coloque 
   "method": "screen-sample"
 }
 ```
-
-A leitura atual é experimental: o aplicativo identifica uma cor numa coordenada da tela, não reconhece de forma validada o vencedor da rodada. É necessário calibrar a posição e testar antes de confiar nos registros.
